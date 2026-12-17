@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>meridian | Insulated tumblers with one clean line</title>
+    <meta name="description" content="Meridian makes a 20 oz insulated tumbler in five designs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extra.css">
+</head>
+
+<body>
+    
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a href="index.html" class="logo">meridian</a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="about.html">About</a>
+                <a href="product.html">Product</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-tools">
+                <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag, 0 items">Bag (<span
+                        id="bagCount">0</span>)</button>
+                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"
+                    aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+            <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="wrap hero-grid">
+                <div>
+                    <h1><span class="ln">Stay refreshed.</span><br><span class="ln day">Keep going.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 24 Q150 -8 294 24"/></svg></span></h1>
+                    <p class="lead">Whether you prefer your drinks ice-cold or piping hot, our 20 oz insulated tumbler helps maintain your drink’s temperature, keeping you refreshed and ready for whatever the day brings.</p>
+                    <div class="btn-row">
+                        <a class="btn" href="product.html">Shop the tumbler</a>
+                        <a class="btn ghost" href="about.html">Read our story</a>
+                    </div>
+                </div>
+                <div class="hero-art">
+                    <div class="float">
+                        <div class="photo-frame">
+                            <img id="tumblerPhoto" src="image/tumbler.png"
+                                alt="Meridian insulated tumbler with handle and straw" width="800" height="1200">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,120 L0,90 Q720,-30 1440,90 L1440,120 Z" />
+            </svg>
+        </section>
+
+        <section class="section dark" style="padding-top: 1rem;">
+            <div class="wrap">
+                <h2>built for every refill</h2>
+                <p>Simple, thoughtful features designed to make every sip better.</p>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <h3>Cold for 24 hours</h3>
+                        <p>Double-wall vacuum insulation keeps ice frozen through the workday and the commute home. Hot
+                            drinks stay hot for 12 hours.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Fits where you drink</h3>
+                        <p>The tapered base slides into car cup holders and bike cages. While the spill-resistant lid and wide straw make it easy to take anywhere.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Matte, not glossy</h3>
+                        <p>A soft powder-coat finish resists scratches and fingerprints, in calm shades made for everyday use.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <h2>find your style</h2>
+                <p>Five designs for every kind of day.</p>
+                <div class="tiles">
+                    <article class="tile" id="classic"><img class="classic" src="image/classic.png" alt="Meridian Classic Straw: handled tumbler with tapered base and straw" width="800" height="1200" loading="lazy"><h3>Classic Straw</h3><p>Handled tumbler with tapered base and straw</p><p class="price">$19.99</p><button type="button" class="btn padd" data-name="Classic Straw">Add to bag</button></article>
+                    <article class="tile" id="wine"><img class="wine" src="image/wine.png" alt="Meridian Wine Sport: slim bottle with flip spout and carry loop" width="800" height="1200" loading="lazy"><h3>Wine Sport</h3><p>Slim bottle with flip spout and carry loop</p><p class="price">$16.99</p><button type="button" class="btn padd" data-name="Wine Sport">Add to bag</button></article>
+                    <article class="tile" id="rose"><img class="rose" src="image/rose.png" alt="Meridian Rose Mug: wide mug with cream handle and clear straw" width="800" height="1200" loading="lazy"><h3>Rose Mug</h3><p>Wide mug with cream handle and clear straw</p><p class="price">$21.99</p><button type="button" class="btn padd" data-name="Rose Mug">Add to bag</button></article>
+                    <article class="tile" id="cherry"><img class="cherry" src="image/cherry.png" alt="Meridian Cherry Bloom: cherry print, red handle and flower charm" width="800" height="1200" loading="lazy"><h3>Cherry Bloom</h3><p>Cherry print, red handle and flower charm</p><p class="price">$18.99</p><button type="button" class="btn padd" data-name="Cherry Bloom">Add to bag</button></article>
+                    <article class="tile" id="flip"><img class="flip" src="image/flip.png" alt="Meridian Pink Flip: carry handle and clear flip lid" width="800" height="1200" loading="lazy"><h3>Pink Flip</h3><p>Carry handle and clear flip lid</p><p class="price">$17.99</p><button type="button" class="btn padd" data-name="Pink Flip">Add to bag</button></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta-band">
+            <div class="wrap">
+                <h2>find yours</h2>
+                <p>Free shipping on every tumbler. Return it within 30 days if it isn't right.</p>
+                <div class="btn-row" style="justify-content:center"><a class="btn" href="product.html">Shop the
+                        tumbler</a></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo">meridian</a>
+                    <p>Insulated drinkware made for every day.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="product.html">Product</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span id="year">2026</span> meridian. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="bag.js"></script>
+    <script src="tumbler-3d.js" defer></script>
+    <script>
+// Click a product photo to see it large
+(function () {
+  const style = document.createElement("style");
+  style.textContent = `
+    main img { cursor: zoom-in; }
+    .zoom-box { border: 0; border-radius: 24px; padding: 20px; background: #e8dfe6; color: #3a2b35; text-align: center; max-width: 92vw; }
+    .zoom-box::backdrop { background: rgba(40, 25, 35, 0.75); }
+    .zoom-box img { display: block; height: 75vh; max-width: 100%; margin: 0 auto; object-fit: contain; border-radius: 16px; }
+    .zoom-box p { margin: 12px 0; }
+    .zoom-box button { font: inherit; border: 0; border-radius: 999px; padding: 10px 28px; background: #deadc0; color: inherit; cursor: pointer; }
+  `;
+  document.head.appendChild(style);
+
+  const box = document.createElement("dialog");
+  box.className = "zoom-box";
+  box.setAttribute("aria-label", "Enlarged photo");
+  box.innerHTML = `<img alt=""><p></p><button type="button">Close</button>`;
+  document.body.appendChild(box);
+  const bigImage = box.querySelector("img");
+  const caption = box.querySelector("p");
+
+  box.querySelector("button").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+
+  // Finds the photo at the click position, even if something invisible covers it
+  const photoAt = (e) => {
+    if (!(e.target instanceof Element) || e.target.closest("header, nav, button, a, dialog")) return null;
+    return [...document.querySelectorAll("main img")].find((img) => {
+      const r = img.getBoundingClientRect();
+      return r.width > 100 && e.clientX >= r.left && e.clientX <= r.right &&
+        e.clientY >= r.top && e.clientY <= r.bottom;
+    });
+  };
+
+  document.addEventListener("click", (e) => {
+    const photo = photoAt(e);
+    if (!photo) return;
+    e.preventDefault();
+    bigImage.src = photo.currentSrc || photo.src;
+    bigImage.alt = caption.textContent = photo.alt;
+    box.showModal();
+  }, true);
+})();
+    </script>
+</body>
+
+</html>

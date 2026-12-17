@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact | meridian</title>
+    <meta name="description" content="Contact meridian about orders, products and returns.">
+    <meta name="theme-color" content="#fde8ea">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extra.css">
+    <style>
+/* Contact page additions. Loads after style.css and extra.css.
+   Everything is scoped to .contact-page so other pages are untouched. */
+
+.contact-page {
+    --c-ink: #36262f;
+    --c-muted: #6b5560;
+    --c-pink: #d98fae;
+    --c-pink-soft: #fde8ea;
+    --c-line: rgba(54, 38, 47, 0.14);
+    --c-card: rgba(255, 255, 255, 0.62);
+    --c-radius: 20px;
+}
+
+.contact-page .c-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.contact-page .c-eyebrow {
+    margin: 0 0 .75rem;
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--c-pink);
+}
+
+/* Hero */
+.contact-page .c-hero {
+    padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.contact-page .c-lead {
+    max-width: 40ch;
+    font-size: 1.15rem;
+    color: var(--c-muted);
+}
+
+.contact-page .c-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+}
+
+.contact-page .c-chips li {
+    padding: .5rem 1rem;
+    border-radius: 999px;
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    font-size: .9rem;
+    color: var(--c-ink);
+}
+
+.contact-page .c-chips li::before {
+    content: "";
+    display: inline-block;
+    width: .5rem;
+    height: .5rem;
+    margin-right: .55rem;
+    border-radius: 50%;
+    background: var(--c-pink);
+}
+
+/* Quick topic cards (overlap the hero slightly) */
+.contact-page .c-topics {
+    margin-top: calc(-1 * clamp(1.5rem, 4vw, 3rem));
+    position: relative;
+    z-index: 1;
+}
+
+.contact-page .c-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.contact-page .c-topic {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    padding: 1.5rem;
+    text-align: left;
+    font: inherit;
+    color: var(--c-ink);
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--c-radius);
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.contact-page .c-topic:hover,
+.contact-page .c-topic:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--c-pink);
+    box-shadow: 0 14px 30px rgba(54, 38, 47, 0.12);
+}
+
+.contact-page .c-topic:focus-visible {
+    outline: 2px solid var(--c-ink);
+    outline-offset: 3px;
+}
+
+.contact-page .c-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: .75rem;
+    border-radius: 14px;
+    background: var(--c-pink-soft);
+    color: var(--c-ink);
+}
+
+.contact-page .c-topic-title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+}
+
+.contact-page .c-topic-text {
+    color: var(--c-muted);
+    font-size: .95rem;
+}
+
+.contact-page .c-topic-go {
+    margin-top: .75rem;
+    font-weight: 500;
+    font-size: .9rem;
+    border-bottom: 2px solid var(--c-pink);
+}
+
+/* Form layout */
+.contact-page .c-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+}
+
+.contact-page .c-card {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--c-radius);
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.contact-page .c-form-card.is-highlight {
+    animation: c-pulse 1.2s ease;
+}
+
+@keyframes c-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(217, 143, 174, .7); }
+    100% { box-shadow: 0 0 0 18px rgba(217, 143, 174, 0); }
+}
+
+.contact-page .c-card-head h2 {
+    margin: 0 0 .25rem;
+}
+
+.contact-page .c-card-head p {
+    margin: 0 0 1.5rem;
+    color: var(--c-muted);
+}
+
+.contact-page .c-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.25rem;
+}
+
+.contact-page .c-optional {
+    color: var(--c-muted);
+    font-weight: 400;
+    font-size: .85em;
+}
+
+.contact-page .c-field-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: .35rem;
+}
+
+.contact-page .c-count {
+    margin-left: auto;
+    font-size: .8rem;
+    color: var(--c-muted);
+    white-space: nowrap;
+}
+
+.contact-page .c-count.is-ok {
+    color: var(--c-ink);
+}
+
+.contact-page .c-submit-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    margin-top: 1.25rem;
+}
+
+.contact-page .c-note {
+    margin: 0;
+    font-size: .85rem;
+    color: var(--c-muted);
+    max-width: 32ch;
+}
+
+/* Sidebar */
+.contact-page .c-side {
+    display: grid;
+    gap: 1.25rem;
+    position: sticky;
+    top: 6rem;
+}
+
+.contact-page .c-info h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.15rem;
+}
+
+.contact-page .c-info p {
+    margin: 0;
+    color: var(--c-muted);
+}
+
+.contact-page .c-checks {
+    list-style: none;
+    margin: .75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .75rem;
+}
+
+.contact-page .c-checks li {
+    position: relative;
+    padding-left: 1.75rem;
+    color: var(--c-muted);
+}
+
+.contact-page .c-checks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .35em;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--c-pink-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2336262f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+/* FAQ */
+.contact-page .c-section-head {
+    margin-bottom: 1.5rem;
+}
+
+.contact-page .c-section-head h2 {
+    margin: 0;
+}
+
+.contact-page .c-faq-list {
+    display: grid;
+    gap: .75rem;
+    max-width: 52rem;
+}
+
+.contact-page .c-faq-list details {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: 16px;
+    padding: 0 1.25rem;
+    transition: border-color .2s ease;
+}
+
+.contact-page .c-faq-list details[open] {
+    border-color: var(--c-pink);
+}
+
+.contact-page .c-faq-list summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.contact-page .c-faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.contact-page .c-faq-list summary::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--c-pink-soft);
+    font-size: 1.1rem;
+    transition: transform .2s ease;
+}
+
+.contact-page .c-faq-list details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.contact-page .c-faq-list summary:focus-visible {
+    outline: 2px solid var(--c-ink);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+.contact-page .c-faq-list details p {
+    margin: 0 0 1.1rem;
+    color: var(--c-muted);
+}
+
+/* Closing band */
+.contact-page .c-band {
+    padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.contact-page .c-band-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 28px;
+    background: var(--c-pink-soft);
+    border: 1px solid var(--c-line);
+}
+
+.contact-page .c-band h2 {
+    margin: 0 0 .25rem;
+}
+
+.contact-page .c-band p {
+    margin: 0;
+    color: var(--c-muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .contact-page .c-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-page .c-side {
+        position: static;
+    }
+}
+
+@media (max-width: 720px) {
+    .contact-page .c-topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-page .c-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-page .c-topic,
+    .contact-page .c-faq-list summary::after {
+        transition: none;
+    }
+
+    .contact-page .c-topic:hover {
+        transform: none;
+    }
+
+    .contact-page .c-form-card.is-highlight {
+        animation: none;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a href="index.html" class="logo">meridian</a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="product.html">Product</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html" aria-current="page">Contact</a>
+            </nav>
+            <div class="header-tools">
+                <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag, 0 items">Bag (<span
+                        id="bagCount">0</span>)</button>
+                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"
+                    aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="contact-page">
+
+        <!-- Hero -->
+        <section class="page-hero c-hero">
+            <div class="wrap">
+                <p class="c-eyebrow">Contact</p>
+                <h1>Talk to us</h1>
+                <p class="c-lead">Questions about your order or our tumbler? Pick what you need help with and send a message.</p>
+                <ul class="c-chips" aria-label="Our promises">
+                    <li>Free shipping on every tumbler</li>
+                    <li>30-day returns</li>
+                    <li>Real people read every message</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Quick topics -->
+        <section class="c-topics" aria-labelledby="topics-title">
+            <div class="wrap">
+                <h2 id="topics-title" class="c-sr">What do you need help with?</h2>
+                <div class="c-topic-grid">
+                    <button type="button" class="c-topic" data-topic="Order">
+                        <span class="c-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+                        </span>
+                        <span class="c-topic-title">My order</span>
+                        <span class="c-topic-text">Shipping, changes or something missing.</span>
+                        <span class="c-topic-go" aria-hidden="true">Write to us &rarr;</span>
+                    </button>
+                    <button type="button" class="c-topic" data-topic="Product question">
+                        <span class="c-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 5a4 4 0 0 1-8 0L7 3z"/><path d="M8 8l1 13h6l1-13"/></svg>
+                        </span>
+                        <span class="c-topic-title">The tumbler</span>
+                        <span class="c-topic-text">Size, care, fit or how it works.</span>
+                        <span class="c-topic-go" aria-hidden="true">Ask a question &rarr;</span>
+                    </button>
+                    <button type="button" class="c-topic" data-topic="Returns">
+                        <span class="c-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                        </span>
+                        <span class="c-topic-title">A return</span>
+                        <span class="c-topic-text">30 days to send it back if it isn&rsquo;t right.</span>
+                        <span class="c-topic-go" aria-hidden="true">Start a return &rarr;</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form + side info -->
+        <section class="section c-main" id="write">
+            <div class="wrap contact-grid c-grid">
+                <div class="c-card c-form-card">
+                    <div class="c-card-head">
+                        <h2>Send a message</h2>
+                        <p>All fields are required unless marked optional.</p>
+                    </div>
+
+                    <form id="contactForm" novalidate>
+                        <div class="c-row">
+                            <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" minlength="2" required aria-describedby="name-error" placeholder="Your name"><span class="error" id="name-error" aria-live="polite"></span></div>
+                            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error" placeholder="you@example.com"><span class="error" id="email-error" aria-live="polite"></span></div>
+                        </div>
+                        <div class="c-row">
+                            <div class="field"><label for="topic">Topic</label><select id="topic" name="topic" required aria-describedby="topic-error"><option value="">Choose a topic</option><option>Order</option><option>Product question</option><option>Returns</option></select><span class="error" id="topic-error" aria-live="polite"></span></div>
+                            <div class="field"><label for="orderNumber">Order number <span class="c-optional">(optional)</span></label><input id="orderNumber" name="orderNumber" type="text" autocomplete="off" placeholder="If you have one"></div>
+                        </div>
+                        <div class="field">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="6" minlength="10" required aria-describedby="message-error message-hint" placeholder="Tell us what&rsquo;s going on&hellip;"></textarea>
+                            <div class="c-field-foot">
+                                <span class="error" id="message-error" aria-live="polite"></span>
+                                <span class="c-count" id="message-hint">0 characters &middot; 10 minimum</span>
+                            </div>
+                        </div>
+                        <div class="c-submit-row">
+                            <button type="submit" class="btn">Send message</button>
+                            <p class="c-note">We&rsquo;ll use your email only to reply to this message.</p>
+                        </div>
+                    </form>
+
+                    <div class="form-success" id="formSuccess" role="status" tabindex="-1" hidden><h2>Message checked</h2><p>This demo form does not send messages yet.</p></div>
+                </div>
+
+                <aside class="c-side" aria-label="Helpful information">
+                    <div class="c-card c-info">
+                        <h2>Before you write</h2>
+                        <ul class="c-checks">
+                            <li>Include your order number if you have one. It helps us answer faster.</li>
+                            <li>Tell us which topic fits best so it reaches the right person.</li>
+                            <li>For a return, say what&rsquo;s wrong and we&rsquo;ll walk you through it.</li>
+                        </ul>
+                    </div>
+                    <div class="c-card c-info">
+                        <h2>Orders</h2>
+                        <p>Free shipping on every tumbler.</p>
+                    </div>
+                    <div class="c-card c-info">
+                        <h2>Returns</h2>
+                        <p>30 days to return it if it isn&rsquo;t right.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section c-faq" aria-labelledby="faq-title">
+            <div class="wrap">
+                <div class="c-section-head">
+                    <p class="c-eyebrow">Quick answers</p>
+                    <h2 id="faq-title">Before you hit send</h2>
+                </div>
+                <div class="c-faq-list">
+                    <details>
+                        <summary>Is shipping really free?</summary>
+                        <p>Yes. Every tumbler ships free.</p>
+                    </details>
+                    <details>
+                        <summary>How long do I have to return my tumbler?</summary>
+                        <p>You have 30 days to return it if it isn&rsquo;t right.</p>
+                    </details>
+                    <details>
+                        <summary>How do I start a return?</summary>
+                        <p>Choose <em>Returns</em> as the topic above, add your order number and tell us what went wrong.</p>
+                    </details>
+                    <details>
+                        <summary>What should I include in my message?</summary>
+                        <p>Your order number, if you have one. It helps us answer faster.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing band -->
+        <section class="c-band">
+            <div class="wrap c-band-row">
+                <div>
+                    <h2>Still deciding?</h2>
+                    <p>Have a look at the tumbler and see if it fits your day.</p>
+                </div>
+                <a href="product.html" class="btn">See the tumbler</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo">meridian</a>
+                    <p>Insulated drinkware made for every day.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="product.html">Product</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span id="year">2026</span> meridian. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="bag.js"></script>
+    <script>
+// Extras for the contact page. Does not touch your existing form validation.
+(function () {
+    var topic = document.getElementById('topic');
+    var message = document.getElementById('message');
+    var count = document.getElementById('message-hint');
+    var card = document.querySelector('.c-form-card');
+    var form = document.getElementById('contactForm');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Topic cards pre-select the dropdown and jump to the form
+    document.querySelectorAll('.c-topic').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            if (topic) {
+                topic.value = btn.getAttribute('data-topic');
+                topic.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            var target = document.getElementById('write');
+            if (target) {
+                target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            }
+            var first = document.getElementById('name');
+            setTimeout(function () { if (first) first.focus({ preventScroll: true }); }, reduceMotion ? 0 : 450);
+            if (card && !reduceMotion) {
+                card.classList.remove('is-highlight');
+                void card.offsetWidth;
+                card.classList.add('is-highlight');
+            }
+        });
+    });
+
+    // Live character counter
+    function updateCount() {
+        if (!message || !count) return;
+        var n = message.value.length;
+        count.textContent = n >= 10
+            ? n + ' characters'
+            : n + ' characters \u00b7 10 minimum';
+        count.classList.toggle('is-ok', n >= 10);
+    }
+    if (message) {
+        message.addEventListener('input', updateCount);
+        updateCount();
+    }
+    if (form) {
+        form.addEventListener('reset', function () { setTimeout(updateCount, 0); });
+    }
+})();
+    </script>
+</body>
+
+</html>
