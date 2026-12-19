@@ -5,7 +5,7 @@
    3 3D tumbler viewer
    4 Product page extras (printed designs, photo zoom)
    5 Home page photo zoom
-   6 Gallery (filters + lightbox)
+   6 Gallery (filters + lightbox + add to bag)
    7 Contact page extras
    Each section checks that its page exists, so it is safe to load everywhere.
    ========================================================== */
@@ -394,6 +394,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (drawer.showModal) drawer.showModal(); else drawer.setAttribute("open", "");
     }
 
+    // Opens the bag straight on the checkout form (used by "Order now" in the gallery)
+    function openCheckout() {
+      if (!cart.length) { openBag(); return; }
+      view = "checkout";
+      render();
+      if (!drawer.open) { if (drawer.showModal) drawer.showModal(); else drawer.setAttribute("open", ""); }
+    }
+
     drawer.addEventListener("click", function (e) {
       if (e.target === drawer) { drawer.close(); return; }
       var b = e.target.closest ? e.target.closest("[data-act]") : null;
@@ -490,6 +498,8 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("click", function (e) {
       try { handleClick(e); } catch (err) { console.error("bag.js error:", err); }
     }, true);
+
+    window.meridianBag = { add: add, open: openBag, openCheckout: openCheckout, defaultPrice: DEFAULT_PRICE };
 
     render();
   }
@@ -1015,335 +1025,6 @@ document.addEventListener("DOMContentLoaded", function () {
     currentTexture = texture;
   }
 
-  // Mixes two #rrggbb colors; t = 0 gives a, t = 1 gives b
-  const mixHex = (a, b, t) => {
-    const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-    const [r1, g1, b1] = p(a), [r2, g2, b2] = p(b);
-    return `rgb(${Math.round(r1 + (r2 - r1) * t)},${Math.round(g1 + (g2 - g1) * t)},${Math.round(b1 + (b2 - b1) * t)})`;
-  };
-
-  // Wall colors behind each print (same family as the photo tiles: sage, peach, cream, blush)
-  const WALLS = { stripe: "#d6e2cc", heart: "#f2e8c8", daisy: "#f4d9cc", gingham: "#d3dfc9", rainbow: "#d3e0de", zigzag: "#f0d3cb", strawberry: "#f1d3d1", diamond: "#f1e7cb" };
-  // Body radius by height (same profile as the 3D model) -> [radius, slope]
-  const PROFILE = [[0, .63], [.02, .69], [.09, .72], [2.0, .78], [2.08, .80], [2.27, .90], [2.38, .94], [2.52, .955], [5.15, .955]];
-  const radiusAt = (h) => {
-    for (let i = 1; i < PROFILE.length; i++) {
-      if (h <= PROFILE[i][0]) {
-        const [h0, r0] = PROFILE[i - 1], [h1, r1] = PROFILE[i];
-        return [r0 + (r1 - r0) * ((h - h0) / (h1 - h0)), (r1 - r0) / (h1 - h0)];
-      }
-    }
-    return [.955, 0];
-  };
-
-  /* ----- Tile pictures for prints that have no photo -----
-     previewOf() renders the real 3D tumbler (same model as the viewer) with soft studio light
-     in front of the same arch, wall and floor as the photo tiles. If WebGL or the three.js
-     download is not available, it falls back to the flat 2D drawing (previewOf2D). */
-
-  // Backdrop shared by the 3D tile pictures: wall, arch, floor and a soft contact shadow
-  const paintBackdrop = (g, W, H, key, cx, k, floorY) => {
-    const wall = WALLS[key] || "#ead6d0", dark = "#6b4a56";
-    const wg = g.createLinearGradient(0, 0, W, H);
-    wg.addColorStop(0, mixHex(wall, "#ffffff", 0.22)); wg.addColorStop(1, mixHex(wall, dark, 0.1));
-    g.fillStyle = wg; g.fillRect(0, 0, W, H);
-    const archL = 88, archR = 312, archTop = 70, floorTop = 498, ar = (archR - archL) / 2;
-    const ag = g.createLinearGradient(0, archTop, 0, floorTop);
-    ag.addColorStop(0, "rgba(255,255,255,.55)"); ag.addColorStop(1, "rgba(255,255,255,.3)");
-    g.fillStyle = ag;
-    g.beginPath(); g.moveTo(archL, floorTop); g.lineTo(archL, archTop + ar);
-    g.arc((archL + archR) / 2, archTop + ar, ar, Math.PI, 0); g.lineTo(archR, floorTop); g.closePath(); g.fill();
-    const fl = g.createLinearGradient(0, floorTop, 0, H);
-    fl.addColorStop(0, mixHex(wall, dark, 0.22)); fl.addColorStop(1, mixHex(wall, dark, 0.36));
-    g.fillStyle = fl; g.fillRect(0, floorTop, W, H - floorTop);
-
-    // darker, centred contact shadow under the base (like the photo tiles)
-    g.save(); g.translate(cx + 0.06 * k, floorY + 3); g.scale(1, 0.14);
-    const sh = g.createRadialGradient(0, 0, 0, 0, 0, 1.3 * k);
-    sh.addColorStop(0, "rgba(30,20,28,.7)"); sh.addColorStop(0.5, "rgba(30,20,28,.38)"); sh.addColorStop(1, "rgba(30,20,28,0)");
-    g.fillStyle = sh; g.beginPath(); g.arc(0, 0, 1.3 * k, 0, Math.PI * 2); g.fill(); g.restore();
-  };
-
-  // One shared off-screen 3D scene, built on first use
-  const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.170.0";
-  const PW = 800, PH = 1200;
-  let previewKit;
-  const getPreviewKit = () => previewKit || (previewKit = (async () => {
-    const [THREE, { RoomEnvironment }] = await Promise.all([
-      import(`${THREE_CDN}/+esm`),
-      import(`${THREE_CDN}/examples/jsm/environments/RoomEnvironment.js/+esm`),
-    ]);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-    renderer.setPixelRatio(1);
-    renderer.setSize(PW, PH, false);
-    renderer.setClearColor(0x000000, 0);
-    renderer.toneMapping = THREE.NeutralToneMapping;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    const scene = new THREE.Scene();
-    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.85;
-
-    // Soft key light from upper left: the handle and shoulder cast real shadows
-    const keyLight = new THREE.DirectionalLight(0xfff4e8, 1.35);
-    keyLight.position.set(-4, 10, 6);
-    keyLight.target.position.set(0, 3, 0);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(2048, 2048);
-    Object.assign(keyLight.shadow.camera, { left: -5, right: 5, top: 8, bottom: -3, near: 1, far: 30 });
-    keyLight.shadow.radius = 5;
-    keyLight.shadow.bias = -0.0004;
-    keyLight.shadow.normalBias = 0.03;
-    scene.add(keyLight, keyLight.target);
-    const fillLight = new THREE.DirectionalLight(0xe9eeff, 0.3);
-    fillLight.position.set(6, 3, 5);
-    scene.add(fillLight);
-
-    const grain = document.createElement("canvas");
-    grain.width = grain.height = 128;
-    const gg = grain.getContext("2d");
-    for (let x = 0; x < 128; x++) for (let y = 0; y < 128; y++) {
-      const v = 100 + Math.random() * 80;
-      gg.fillStyle = `rgb(${v},${v},${v})`;
-      gg.fillRect(x, y, 1, 1);
-    }
-    const bump = new THREE.CanvasTexture(grain);
-    bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
-    bump.repeat.set(8, 4);
-
-    const matte = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, bumpMap: bump, bumpScale: 0.5 });
-    const upper = matte("#ffffff"), lower = matte("#ffffff"), lidMat = matte("#ffffff"), handleMat = matte("#ffffff");
-    const strawMat = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.7, side: THREE.DoubleSide });
-
-    const group = new THREE.Group();
-    scene.add(group);
-    const put = (geo, mat, shadowOut = true) => {
-      const m = new THREE.Mesh(geo, mat);
-      m.castShadow = shadowOut; m.receiveShadow = true;
-      group.add(m);
-      return m;
-    };
-    const lathe = (pts, mat) => put(new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(...p)), 128), mat);
-
-    // Body: tapered base, then a smooth S-curve shoulder up to the wider upper body
-    const lowerMesh = lathe([[0,0],[.63,0],[.69,.02],[.72,.09],[.78,2.0],[.80,2.08]], lower);
-    const upperMesh = lathe([[.80,2.08],[.84,2.15],[.89,2.25],[.93,2.36],[.95,2.46],[.955,2.58],[.955,5.2]], upper);
-    [lowerMesh, upperMesh].forEach((m) => {
-      const at = m.geometry.attributes.position, uv = m.geometry.attributes.uv;
-      for (let i = 0; i < at.count; i++) uv.setY(i, at.getY(i) / 5.15);
-      uv.needsUpdate = true;
-    });
-
-    // Thicker rounded handle
-    const V = (x, y) => new THREE.Vector3(x, y, 0);
-    const hp = new THREE.CurvePath();
-    hp.add(new THREE.LineCurve3(V(-.9,4.85), V(-1.25,4.85)));
-    hp.add(new THREE.QuadraticBezierCurve3(V(-1.25,4.85), V(-1.63,4.85), V(-1.63,4.47)));
-    hp.add(new THREE.LineCurve3(V(-1.63,4.47), V(-1.63,3.32)));
-    hp.add(new THREE.QuadraticBezierCurve3(V(-1.63,3.32), V(-1.63,2.96), V(-1.25,2.93)));
-    hp.add(new THREE.LineCurve3(V(-1.25,2.93), V(-.9,2.86)));
-    const handleGeo = new THREE.TubeGeometry(hp, 160, .2, 24);
-    handleGeo.scale(1, 1, .9);
-    put(handleGeo, handleMat);
-
-    // Flat lid that sits over the rim (no silver ring), slightly wider than the body
-    lathe([[0,5.19],[.968,5.19],[.978,5.215],[.978,5.42],[.962,5.465],[.93,5.475],[0,5.475]], lidMat);
-    const straw = put(new THREE.CylinderGeometry(.107, .107, 6.4, 32, 1, true), strawMat);
-    straw.position.y = 3.53;
-    const tip = put(new THREE.TorusGeometry(.092, .015, 12, 32), strawMat, false);
-    tip.rotation.x = Math.PI / 2; tip.position.y = 6.73;
-
-    // Logo
-    const label = document.createElement("canvas");
-    label.width = 1024; label.height = 454;
-    const lg = label.getContext("2d");
-    const logoTex = new THREE.CanvasTexture(label);
-    logoTex.colorSpace = THREE.SRGBColorSpace;
-    logoTex.anisotropy = 8;
-    const LOGO_PATH = new Path2D(MERIDIAN_LOGO_D);
-    const paintLogo = (ink) => {
-      lg.setTransform(1, 0, 0, 1, 0, 0);
-      lg.clearRect(0, 0, label.width, label.height);
-      lg.setTransform(label.width / 1061, 0, 0, label.height / 470, 0, 0);
-      lg.globalAlpha = 0.95; lg.fillStyle = ink; lg.fill(LOGO_PATH, "evenodd");
-      logoTex.needsUpdate = true;
-    };
-    const logoMesh = put(
-      new THREE.CylinderGeometry(.962, .962, .456, 64, 1, true, -.54, 1.08),
-      new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, roughness: .8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }),
-      false
-    );
-    logoMesh.position.y = 3.95;
-
-    // Camera slightly above, so the print rows curve like in the photo
-    const camera = new THREE.PerspectiveCamera(32, PW / PH, 0.1, 50);
-    const target = new THREE.Vector3(-0.42, 3.2, 0), dist = 14.3;
-    camera.position.set(target.x, target.y + dist * 0.12, dist);
-    camera.lookAt(target);
-    camera.updateMatrixWorld();
-    const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x * .5 + .5) * 400, (1 - (v.y * .5 + .5)) * 600]; };
-    const [baseX, baseY] = proj(0, 0, 0);
-    const frame = { cx: baseX, floorY: baseY, k: proj(1, 0, 0)[0] - baseX };
-
-    return {
-      render(key) {
-        const [base, , logoInk, trim = base] = prints[key];
-        const tex = new THREE.CanvasTexture(drawPrint(key, undefined, false));
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = 8;
-        upper.color.set("#ffffff");
-        lower.color.set("#ececec"); // lower body a little deeper, like the photo
-        [upper, lower].forEach((m) => { m.map = tex; m.needsUpdate = true; });
-        [handleMat, lidMat, strawMat].forEach((m) => m.color.set(trim));
-        paintLogo(logoInk);
-        renderer.render(scene, camera);
-        tex.dispose();
-        return { canvas: renderer.domElement, ...frame };
-      },
-    };
-  })());
-
-  // Flat 2D fallback (used only if the 3D version cannot run)
-  const previewOf2D = (key) => {
-    const [base, , logo, trim = base] = prints[key];
-    const S = 3, W = 400, H = 600, k = 73, floorY = 544, cx = 231;
-    const Y = (h) => floorY - h * k;
-    const wall = WALLS[key] || "#ead6d0", dark = "#6b4a56";
-    const c = document.createElement("canvas");
-    c.width = W * S; c.height = H * S;
-    const g = c.getContext("2d");
-    g.scale(S, S);
-    const hgrad = (x0, x1, col) => {
-      const gr = g.createLinearGradient(x0, 0, x1, 0);
-      gr.addColorStop(0, mixHex(col, "#ffffff", 0.28)); gr.addColorStop(0.45, col); gr.addColorStop(1, mixHex(col, "#1a1015", 0.38));
-      return gr;
-    };
-
-    // wall, arch and floor
-    const wg = g.createLinearGradient(0, 0, W, H);
-    wg.addColorStop(0, mixHex(wall, "#ffffff", 0.22)); wg.addColorStop(1, mixHex(wall, dark, 0.1));
-    g.fillStyle = wg; g.fillRect(0, 0, W, H);
-    const archL = 77, archR = 324, archTop = 60, floorTop = 498, ar = (archR - archL) / 2;
-    const ag = g.createLinearGradient(0, archTop, 0, floorTop);
-    ag.addColorStop(0, "rgba(255,255,255,.5)"); ag.addColorStop(1, "rgba(255,255,255,.28)");
-    g.fillStyle = ag;
-    g.beginPath(); g.moveTo(archL, floorTop); g.lineTo(archL, archTop + ar);
-    g.arc((archL + archR) / 2, archTop + ar, ar, Math.PI, 0); g.lineTo(archR, floorTop); g.closePath(); g.fill();
-    const fl = g.createLinearGradient(0, floorTop, 0, H);
-    fl.addColorStop(0, mixHex(wall, dark, 0.2)); fl.addColorStop(1, mixHex(wall, dark, 0.34));
-    g.fillStyle = fl; g.fillRect(0, floorTop, W, H - floorTop);
-
-    // soft contact shadow, pushed right because the light comes from the left
-    g.save(); g.translate(cx + 0.2 * k, floorY + 2); g.scale(1, 0.12);
-    const sh = g.createRadialGradient(0, 0, 0, 0, 0, 1.25 * k);
-    sh.addColorStop(0, "rgba(40,25,35,.5)"); sh.addColorStop(1, "rgba(40,25,35,0)");
-    g.fillStyle = sh; g.beginPath(); g.arc(0, 0, 1.25 * k, 0, Math.PI * 2); g.fill(); g.restore();
-
-    // handle (drawn first so the body covers its ends)
-    const handlePath = () => {
-      g.beginPath(); g.moveTo(cx - 0.9 * k, Y(4.85)); g.lineTo(cx - 1.25 * k, Y(4.85));
-      g.quadraticCurveTo(cx - 1.63 * k, Y(4.85), cx - 1.63 * k, Y(4.47)); g.lineTo(cx - 1.63 * k, Y(3.32));
-      g.quadraticCurveTo(cx - 1.63 * k, Y(2.96), cx - 1.25 * k, Y(2.93)); g.lineTo(cx - 0.9 * k, Y(2.86));
-    };
-    g.save(); g.lineCap = g.lineJoin = "round";
-    handlePath(); g.lineWidth = 0.35 * k + 3; g.strokeStyle = mixHex(trim, "#1a1015", 0.22); g.stroke();
-    handlePath(); g.lineWidth = 0.35 * k; g.strokeStyle = hgrad(cx - 1.8 * k, cx - 0.9 * k, trim); g.stroke();
-    g.translate(-0.05 * k, -0.03 * k); handlePath(); g.lineWidth = 0.1 * k; g.strokeStyle = "rgba(255,255,255,.3)"; g.stroke();
-    g.restore();
-
-    // body: wrap the print around a cylinder and light it, pixel by pixel.
-    // Uses the full-resolution print (no shrinking) and no clear patch behind the logo.
-    const aw = 2048, ah = 1760;
-    const src = drawPrint(key, undefined, false);
-    const art = src.getContext("2d").getImageData(0, 0, aw, ah).data;
-    const bw = Math.ceil(0.955 * k * 2) + 2, bh = Math.ceil(5.15 * k), pw = bw * S, ph = bh * S;
-    const img = new ImageData(pw, ph), out = img.data;
-    const ll = Math.hypot(-0.55, 0.55, 0.7), lx = -0.55 / ll, ly = 0.55 / ll, lz = 0.7 / ll;
-    const hl = Math.hypot(lx, ly, lz + 1), hx = lx / hl, hy = ly / hl, hz = (lz + 1) / hl;
-    for (let py = 0; py < ph; py++) {
-      const h = Math.min(5.15, Math.max(0, 5.15 - (py + 0.5) / S / k));
-      const [r, slope] = radiusAt(h), rpx = r * k * S;
-      const sy = Math.min(ah - 1, ((1 - h / 5.15) * ah) | 0);
-      const ny = (-slope / Math.hypot(1, slope)) * 0.5, rad = 1 / Math.hypot(1, slope);
-      for (let px = 0; px < pw; px++) {
-        const dx = px + 0.5 - pw / 2;
-        const cov = Math.min(1, Math.max(0, rpx - Math.abs(dx) + 0.5));
-        if (!cov) continue;
-        const sn = Math.max(-1, Math.min(1, dx / rpx)), th = Math.asin(sn), cs = Math.cos(th);
-        const si = (sy * aw + Math.min(aw - 1, (((th / (2 * Math.PI) + 1) % 1) * aw) | 0)) * 4;
-        const nx = sn * rad, nz = cs * rad;
-        const lam = Math.max(0, nx * lx + ny * ly + nz * lz);
-        const sp = Math.pow(Math.max(0, nx * hx + ny * hy + nz * hz), 16) * 0.13;
-        const shade = (0.64 + 0.5 * lam) * (0.82 + 0.18 * cs) * (0.92 + 0.08 * Math.min(1, h / 0.6));
-        const o = (py * pw + px) * 4;
-        out[o] = Math.min(255, art[si] * shade + 255 * sp);
-        out[o + 1] = Math.min(255, art[si + 1] * shade + 255 * sp);
-        out[o + 2] = Math.min(255, art[si + 2] * shade + 255 * sp);
-        out[o + 3] = 255 * cov;
-      }
-    }
-    const bodyC = document.createElement("canvas"); bodyC.width = pw; bodyC.height = ph;
-    bodyC.getContext("2d").putImageData(img, 0, 0);
-    g.drawImage(bodyC, cx - bw / 2, Y(5.15), bw, 5.15 * k);
-
-    // logo
-    g.save(); g.translate(cx - 0.52 * k, Y(3.95) - 0.228 * k); g.scale((1.04 * k) / 1061, (0.456 * k) / 470);
-    g.globalAlpha = 0.95; g.fillStyle = logo; g.fill(new Path2D(MERIDIAN_LOGO_D), "evenodd"); g.restore();
-
-    // steel rim and seal line
-    const rg = g.createLinearGradient(cx - 0.93 * k, 0, cx + 0.93 * k, 0);
-    rg.addColorStop(0, "#e4e6e7"); rg.addColorStop(0.5, "#c4c6c8"); rg.addColorStop(1, "#85878a");
-    g.fillStyle = rg; g.fillRect(cx - 0.93 * k, Y(5.235), 1.86 * k, 0.09 * k);
-    g.fillStyle = "rgba(107,84,50,.9)"; g.fillRect(cx - 0.915 * k, Y(5.235), 1.83 * k, 2);
-
-    // lid: side band plus a flat top face
-    g.fillStyle = hgrad(cx - 0.955 * k, cx + 0.955 * k, trim);
-    g.beginPath(); g.roundRect(cx - 0.955 * k, Y(5.465), 1.91 * k, 0.23 * k, [0, 0, 6, 6]); g.fill();
-    g.fillStyle = hgrad(cx - 0.945 * k, cx + 0.945 * k, mixHex(trim, "#ffffff", 0.12).replace(/rgb\((\d+),(\d+),(\d+)\)/, (m0, r1, g1, b1) => "#" + [r1, g1, b1].map((n) => (+n).toString(16).padStart(2, "0")).join("")));
-    g.beginPath(); g.ellipse(cx, Y(5.465), 0.945 * k, 0.1 * k, 0, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = "rgba(255,255,255,.28)"; g.lineWidth = 1.5;
-    g.beginPath(); g.ellipse(cx, Y(5.465), 0.88 * k, 0.075 * k, 0, 0, Math.PI * 2); g.stroke();
-
-    // straw
-    g.fillStyle = hgrad(cx - 0.107 * k, cx + 0.107 * k, trim);
-    g.fillRect(cx - 0.107 * k, Y(6.73), 0.214 * k, 1.265 * k);
-    g.beginPath(); g.ellipse(cx, Y(5.465), 0.107 * k, 0.03 * k, 0, 0, Math.PI); g.fill();
-    g.fillStyle = mixHex(trim, "#1a1015", 0.35); g.beginPath(); g.ellipse(cx, Y(6.73), 0.107 * k, 0.032 * k, 0, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = "rgba(255,255,255,.4)"; g.lineWidth = 1; g.stroke();
-    return c.toDataURL("image/png");
-  };
-  // The picture used on the tiles: 3D render on the shared backdrop (async)
-  const previewOf = async (key) => {
-    try {
-      const kit = await getPreviewKit();
-      const { canvas: gl, cx, floorY, k } = kit.render(key);
-      const S = 2, W = 400, H = 600;
-      const c = document.createElement("canvas");
-      c.width = W * S; c.height = H * S;
-      const g = c.getContext("2d");
-      g.scale(S, S);
-      paintBackdrop(g, W, H, key, cx, k, floorY);
-      g.drawImage(gl, 0, 0, W, H);
-      return c.toDataURL("image/png");
-    } catch (err) {
-      console.warn("3D tile picture unavailable, using flat drawing", err);
-      return previewOf2D(key);
-    }
-  };
-
-  const fillTile = (img) => previewOf(img.dataset.print).then((url) => { img.src = url; });
-  if ("IntersectionObserver" in window) {
-    const seen = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      seen.unobserve(en.target);
-      fillTile(en.target);
-    }), { rootMargin: "300px" });
-    document.querySelectorAll("img[data-print]").forEach((img) => seen.observe(img));
-  } else {
-    document.querySelectorAll("img[data-print]").forEach(fillTile);
-  }
-
   // Shows the clicked product where the 3D tumbler is
   const viewer = document.createElement("div");
   viewer.className = "viewer-photo";
@@ -1522,7 +1203,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }, true);
 })();
 
-/* ---------- 6. Gallery: filters + lightbox ---------- */
+/* ---------- 6. Gallery: filters + lightbox + add to bag ---------- */
 (() => {
   const box = document.getElementById('lightbox');
   const shots = [...document.querySelectorAll('.shot')];
@@ -1531,9 +1212,31 @@ document.addEventListener("DOMContentLoaded", function () {
   const count = document.getElementById('count');
   const big = box.querySelector('.lb-img');
   const cap = box.querySelector('.lb-cap');
-  let list = [], index = 0;
+  const buy = box.querySelector('.lb-buy');
+  const priceEl = box.querySelector('.lb-price');
+  const addBtn = box.querySelector('.lb-add');
+  const orderBtn = box.querySelector('.lb-order');
+  const status = box.querySelector('.lb-status');
+  let list = [], index = 0, skipFocus = false, addTimer;
 
-  const names = { all: 'All photos', lifestyle: 'Lifestyle', prints: 'Limited prints', solid: 'Solid colors' };
+  const money = (n) => '$' + (Math.round(n * 100) / 100).toFixed(2);
+  const bag = () => window.meridianBag;
+
+  // What goes into the bag. The price comes from data-price on each photo in gallery.html
+  // (same prices as the Product and Home pages). A photo with no data-price is not for sale,
+  // so its Add to bag / Order now buttons stay hidden.
+  const itemOf = (s) => {
+    const price = parseFloat(s.dataset.price);
+    if (!(price > 0)) return null;
+    const title = s.dataset.title;
+    let name = title;
+    if (s.dataset.group === 'solid') name = 'Classic Straw, ' + title;
+    else if (s.dataset.group === 'prints') name = title + ' (Limited)';
+    return { name, price };
+  };
+
+  /* ----- filters ----- */
+  const names = { all: 'All photos', lifestyle: 'Lifestyle', designs: 'Designs', prints: 'Limited prints', solid: 'Solid colors' };
   const apply = (name) => {
     if (!names[name]) name = 'all';
     shots.forEach((s) => { s.hidden = name !== 'all' && s.dataset.group !== name; });
@@ -1547,12 +1250,22 @@ document.addEventListener("DOMContentLoaded", function () {
   }));
   apply(location.hash.slice(1) || 'all');
 
+  /* ----- lightbox ----- */
+  const resetAdd = () => {
+    clearTimeout(addTimer);
+    addBtn.textContent = 'Add to bag';
+    if (status) status.textContent = '';
+  };
   const show = (n) => {
     index = (n + list.length) % list.length;
     const s = list[index], im = s.querySelector('img');
     big.src = im.currentSrc || im.src;
     big.alt = im.alt;
     cap.textContent = `${s.dataset.title}, ${index + 1} of ${list.length}`;
+    const it = itemOf(s);
+    buy.hidden = !it;
+    if (it) priceEl.textContent = money(it.price);
+    resetAdd();
   };
   shots.forEach((s) => s.addEventListener('click', () => {
     list = shots.filter((x) => !x.hidden);
@@ -1560,6 +1273,27 @@ document.addEventListener("DOMContentLoaded", function () {
     box.showModal();
     document.body.classList.add('no-scroll');
   }));
+
+  /* ----- add to bag / order now ----- */
+  const put = () => {
+    const it = itemOf(list[index]);
+    return it && bag() && bag().add(it.name, it.price, 1) ? it : null;
+  };
+  addBtn.addEventListener('click', () => {
+    const it = put();
+    if (!it) return;
+    addBtn.textContent = 'Added \u2713';
+    if (status) status.textContent = it.name + ' added to your bag.';
+    clearTimeout(addTimer);
+    addTimer = setTimeout(resetAdd, 1600);
+  });
+  orderBtn.addEventListener('click', () => {
+    if (!put()) return;
+    skipFocus = true;
+    box.close();
+    if (bag().openCheckout) bag().openCheckout(); else bag().open();
+  });
+
   box.querySelector('.lb-prev').addEventListener('click', () => show(index - 1));
   box.querySelector('.lb-next').addEventListener('click', () => show(index + 1));
   box.querySelector('.lb-close').addEventListener('click', () => box.close());
@@ -1578,7 +1312,8 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   box.addEventListener('close', () => {
     document.body.classList.remove('no-scroll');
-    list[index]?.focus();
+    if (!skipFocus) list[index]?.focus();
+    skipFocus = false;
   });
 })();
 

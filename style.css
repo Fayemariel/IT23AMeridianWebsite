@@ -238,10 +238,15 @@ form { display:grid; gap:1.2rem; }
 #lightbox::backdrop { background:rgba(59,42,55,.78); backdrop-filter:blur(4px); }
 .lb-inner { position:relative; display:flex; align-items:center; gap:.75rem; padding:1rem; }
 #lightbox figure { margin:0; text-align:center; }
-#lightbox .lb-img { display:block; width:auto; height:auto; max-width:min(80vw,520px); max-height:80vh; margin:0 auto; border-radius:16px; background:#fff; }
+#lightbox .lb-img { display:block; width:auto; height:auto; max-width:min(80vw,520px); max-height:68vh; margin:0 auto; border-radius:16px; background:#fff; }
 .lb-cap { margin-top:.6rem; color:#fff; font-weight:500; }
 .lb-close, .lb-nav { display:grid; place-items:center; width:2.75rem; height:2.75rem; padding:0; border:0; border-radius:50%; background:#fff; color:#111; font-size:1.6rem; line-height:1; cursor:pointer; }
 .lb-close { position:absolute; top:-.25rem; right:-.25rem; z-index:1; }
+.lb-buy { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:center; margin-top:.8rem; }
+.lb-price { margin-right:.4rem; color:#fff; font-weight:700; font-size:1.1rem; }
+.lb-buy .btn { padding:.6rem 1.2rem; font-size:.95rem; }
+.lb-buy .btn.ghost { color:#fff; border-color:#fff; }
+.lb-buy .btn.ghost:hover { background:#fff; color:var(--ink); border-color:#fff; }
 body.no-scroll { overflow:hidden; }
 
 /* ---------- 11. Contact (scoped to .contact-page) ---------- */
@@ -300,15 +305,17 @@ body.no-scroll { overflow:hidden; }
 .page-hero { position:relative; overflow:hidden; }
 .page-hero::after { content:""; position:absolute; right:-80px; top:-90px; width:300px; height:300px; border-radius:50%; background:radial-gradient(closest-side,rgba(167,199,202,.65),transparent); pointer-events:none; }
 .page-hero .wrap { position:relative; z-index:1; }
+.page-hero p.eyebrow { margin:0 0 1.2rem; font-size:.8rem; color:var(--ink); }
 .section-head { margin-bottom:2rem; }
 .section-head .eyebrow { margin-bottom:.9rem; }
 .section-head h2 { margin-bottom:.3em; }
 .section-head p { margin:0; color:var(--muted); }
+.section-head p.eyebrow { margin-bottom:.9rem; color:var(--ink); }
 .section-head.center { text-align:center; }
 .section-head.center p { margin-inline:auto; }
 .dark .section-head .eyebrow, .values .section-head .eyebrow { background:rgba(255,255,255,.6); }
 .trust { background:var(--mauve-light); border-block:1px solid rgba(59,42,55,.1); }
-.trust-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem 1.5rem; padding-block:1.3rem; }
+.trust-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem 1.5rem; margin-block:0; padding:1.3rem 0; list-style:none; }
 .trust-item { display:flex; align-items:center; gap:.75rem; font-weight:500; font-size:.95rem; line-height:1.3; }
 .trust-item svg { flex:none; width:40px; height:40px; padding:9px; border-radius:12px; background:var(--floss); color:var(--ink); }
 .swatches { display:flex; flex-wrap:wrap; gap:.9rem; }
