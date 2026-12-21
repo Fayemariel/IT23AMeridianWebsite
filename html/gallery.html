@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Gallery | meridian</title>
-    <meta name="description" content="Everyday photos, limited prints and solid colors from meridian.">
-    <meta name="theme-color" content="#fde8ea">
+    <meta name="description" content="Every meridian tumbler: everyday photos, limited prints and solid colors.">
+    <meta name="theme-color" content="#D9C9D4">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E5ACC1'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%233B2A37'%3Em%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Poppins:wght@600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/extra.css">
     <style>
@@ -34,8 +34,9 @@
 body.no-scroll { overflow: hidden; }
     </style>
 </head>
+
 <body>
-    
+    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="wrap header-row">
             <a href="../index.html" class="logo">meridian</a>
@@ -47,15 +48,13 @@ body.no-scroll { overflow: hidden; }
                 <a href="contact.html">Contact</a>
             </nav>
             <div class="header-tools">
-                <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag, 0 items">Bag (<span
-                        id="bagCount">0</span>)</button>
-                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"
-                    aria-label="Menu"><span></span><span></span><span></span></button>
+                <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag, 0 items">Bag (<span id="bagCount">0</span>)</button>
+                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
             </div>
         </div>
     </header>
 
-<main id="main">
+    <main id="main">
 <section class="page-hero"><div class="wrap"><h1>Gallery</h1><p>Everyday photos, limited prints and solid colors. Filter below, then select a photo to see it larger.</p></div></section>
 <section class="section"><div class="wrap">
 <div class="filters" role="group" aria-label="Filter photos">
@@ -83,19 +82,18 @@ body.no-scroll { overflow: hidden; }
 <button type="button" class="shot" data-group="solid" data-title="Mocha" aria-label="View Mocha larger"><img src="../image/solid/mocha.webp" alt="Meridian Classic Straw tumbler in chocolate brown" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Mocha</span></button>
 </div>
 </div></section>
-
 <dialog id="lightbox" aria-label="Enlarged photo">
-    <div class="lb-inner">
-        <button type="button" class="lb-close" aria-label="Close">&times;</button>
-        <button type="button" class="lb-nav lb-prev" aria-label="Previous photo">&lsaquo;</button>
-        <figure>
-            <img class="lb-img" alt="" width="800" height="1200">
-            <figcaption class="lb-cap" aria-live="polite"></figcaption>
-        </figure>
-        <button type="button" class="lb-nav lb-next" aria-label="Next photo">&rsaquo;</button>
-    </div>
+<div class="lb-inner">
+<button type="button" class="lb-close" aria-label="Close">&times;</button>
+<button type="button" class="lb-nav lb-prev" aria-label="Previous photo">&lsaquo;</button>
+<figure><img class="lb-img" alt="" width="800" height="1200"><figcaption class="lb-cap" aria-live="polite"></figcaption>
+<div class="lb-buy"><span class="lb-price"></span><button type="button" class="btn lb-add">Add to bag</button><button type="button" class="btn ghost lb-order">Order now</button></div>
+<p class="sr-count lb-status" role="status" aria-live="polite"></p></figure>
+<button type="button" class="lb-nav lb-next" aria-label="Next photo">&rsaquo;</button>
+</div>
 </dialog>
-</main>
+    </main>
+
     <footer class="site-footer">
         <div class="wrap">
             <div class="footer-grid">
@@ -114,66 +112,7 @@ body.no-scroll { overflow: hidden; }
             <p class="copyright">&copy; <span id="year">2026</span> meridian. All rights reserved.</p>
         </div>
     </footer>
-<script src="../js/script.js"></script>
-<script src="../js/bag.js"></script>
-<script>
-(() => {
-  const tabs = [...document.querySelectorAll('.filter')];
-  const shots = [...document.querySelectorAll('.shot')];
-  const count = document.getElementById('count');
-  const box = document.getElementById('lightbox');
-  const big = box.querySelector('.lb-img');
-  const cap = box.querySelector('.lb-cap');
-  let list = [], index = 0;
-
-  const names = { all: 'All photos', lifestyle: 'Lifestyle', prints: 'Limited prints', solid: 'Solid colors' };
-  const apply = (name) => {
-    if (!names[name]) name = 'all';
-    shots.forEach(s => { s.hidden = name !== 'all' && s.dataset.group !== name; });
-    tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.filter === name)));
-    count.textContent = `${names[name]}: ${shots.filter(s => !s.hidden).length} photos`;
-    return name;
-  };
-  tabs.forEach(t => t.addEventListener('click', () => {
-    const n = apply(t.dataset.filter);
-    history.replaceState(null, '', n === 'all' ? location.pathname : '#' + n);
-  }));
-  apply(location.hash.slice(1) || 'all');
-
-  const show = (n) => {
-    index = (n + list.length) % list.length;
-    const s = list[index], im = s.querySelector('img');
-    big.src = im.currentSrc || im.src;
-    big.alt = im.alt;
-    cap.textContent = `${s.dataset.title}, ${index + 1} of ${list.length}`;
-  };
-  shots.forEach(s => s.addEventListener('click', () => {
-    list = shots.filter(x => !x.hidden);
-    show(list.indexOf(s));
-    box.showModal();
-    document.body.classList.add('no-scroll');
-  }));
-  box.querySelector('.lb-prev').addEventListener('click', () => show(index - 1));
-  box.querySelector('.lb-next').addEventListener('click', () => show(index + 1));
-  box.querySelector('.lb-close').addEventListener('click', () => box.close());
-  box.addEventListener('click', e => { if (e.target === box) box.close(); });
-  box.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') show(index - 1);
-    if (e.key === 'ArrowRight') show(index + 1);
-  });
-  let sx = null;
-  box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-  box.addEventListener('touchend', e => {
-    if (sx === null) return;
-    const dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
-    sx = null;
-  });
-  box.addEventListener('close', () => {
-    document.body.classList.remove('no-scroll');
-    list[index]?.focus();
-  });
-})();
-</script>
+    <script src="../js/script.js"></script>
 </body>
+
 </html>

@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About | meridian</title>
     <meta name="description" content="Meet meridian and the thinking behind our drinkware.">
+    <meta name="theme-color" content="#D9C9D4">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E5ACC1'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%233B2A37'%3Em%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Poppins:wght@600;700&display=swap"
@@ -66,7 +68,7 @@
 </head>
 
 <body>
-    
+    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="wrap header-row">
             <a href="../index.html" class="logo">meridian</a>
@@ -78,10 +80,8 @@
                 <a href="contact.html">Contact</a>
             </nav>
             <div class="header-tools">
-                <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag, 0 items">Bag (<span
-                        id="bagCount">0</span>)</button>
-                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"
-                    aria-label="Menu"><span></span><span></span><span></span></button>
+                <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag, 0 items">Bag (<span id="bagCount">0</span>)</button>
+                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
             </div>
         </div>
     </header>
@@ -113,6 +113,7 @@
                     <img src="../image/tumbler.png" alt="Meridian Classic Straw tumbler in oat" width="636" height="1497">
                 </div>
                 <div>
+                    <p class="eyebrow">Our story</p>
                     <h2>the details matter</h2>
                     <p>A good tumbler is the one you reach for without thinking. We sweat the handle, the lid and the finish so yours always feels just right.</p>
                     <div class="stats">
@@ -125,10 +126,29 @@
             </div>
         </section>
 
+        <section class="section" style="padding-top:0">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Made for your day</p>
+                    <h2>goes where you go</h2>
+                    <p>A few of the places it already fits.</p>
+                </div>
+                <div class="uses">
+                    <div class="use"><h3>The commute</h3><p>A tapered base that slides into car cup holders.</p></div>
+                    <div class="use"><h3>The desk</h3><p>A comfortable handle and a wide straw for sipping all day.</p></div>
+                    <div class="use"><h3>The errands</h3><p>A spill-resistant lid for the stops in between.</p></div>
+                    <div class="use"><h3>The long haul</h3><p>Ice stays frozen for 24 hours.</p></div>
+                </div>
+            </div>
+        </section>
+
         <section class="section values">
             <div class="wrap">
-                <h2>our promise</h2>
-                <p>What you can count on.</p>
+                <div class="section-head">
+                    <p class="eyebrow">What to expect</p>
+                    <h2>our promise</h2>
+                    <p>What you can count on.</p>
+                </div>
                 <div class="value-grid">
                     <div class="value"><span class="num">1</span><h3>A clean look</h3><p>A single clean line in soft, calm colors.</p></div>
                     <div class="value"><span class="num">2</span><h3>Easy to hold</h3><p>A comfortable handle, a soft matte finish and a base that fits your cup holder.</p></div>
@@ -150,11 +170,11 @@
         <div class="wrap">
             <div class="footer-grid">
                 <div>
-                    <a href="../index.html" class="logo">meridian</a>
+                    <a href="index.html" class="logo">meridian</a>
                     <p>Insulated drinkware made for every day.</p>
                 </div>
                 <div class="footer-links">
-                    <a href="../index.html">Home</a>
+                    <a href="index.html">Home</a>
                     <a href="about.html">About</a>
                     <a href="product.html">Product</a>
                     <a href="gallery.html">Gallery</a>
@@ -164,8 +184,8 @@
             <p class="copyright">&copy; <span id="year">2026</span> meridian. All rights reserved.</p>
         </div>
     </footer>
-    <script src="../js/script.js"></script>
-    <script src="../js/bag.js"></script>
+    <script src="script.js"></script>
+    <script src="bag.js"></script>
 </body>
 
 </html>

@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Product | meridian</title>
-    <meta name="description" content="Shop meridian tumblers and bottles in five designs.">
+    <meta name="description" content="Shop meridian tumblers in solid colors and limited prints.">
+    <meta name="theme-color" content="#D9C9D4">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E5ACC1'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%233B2A37'%3Em%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Poppins:wght@600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/extra.css">
-
     <style>
 /* limited edition */
 .limited-intro { margin: .2rem 0 1.4rem; }
@@ -25,7 +25,7 @@
 </head>
 
 <body>
-    
+    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="wrap header-row">
             <a href="../index.html" class="logo">meridian</a>
@@ -37,10 +37,8 @@
                 <a href="contact.html">Contact</a>
             </nav>
             <div class="header-tools">
-                <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag, 0 items">Bag (<span
-                        id="bagCount">0</span>)</button>
-                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"
-                    aria-label="Menu"><span></span><span></span><span></span></button>
+                <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag, 0 items">Bag (<span id="bagCount">0</span>)</button>
+                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
             </div>
         </div>
     </header>
@@ -71,7 +69,8 @@
 <article class="tile" id="print-waves"><span class="badge-limited">Limited</span><img src="../image/prints/waves.webp" alt="Meridian Classic Straw tumbler in a cream wavy line print" width="800" height="1200" loading="lazy"><h3>Waves</h3><p>Classic Straw, limited print</p><p class="price">$19.99</p><button type="button" class="btn padd" data-name="Waves (Limited)">Add to bag</button></article>
 </div>
 </div></section>
-</main>
+    </main>
+
     <footer class="site-footer">
         <div class="wrap">
             <div class="footer-grid">
@@ -90,9 +89,7 @@
             <p class="copyright">&copy; <span id="year">2026</span> meridian. All rights reserved.</p>
         </div>
     </footer>
-<script src="../js/script.js"></script>
-<script src="../js/bag.js"></script>
-<script src="../js/product-extras.js"></script>
-<script src="../js/tumbler-3d.js" defer></script>
+    <script src="../js/script.js"></script>
 </body>
+
 </html>
