@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Poppins:wght@600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="extra.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/extra.css">
     <style>
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
 .filter { padding: .55rem 1.1rem; border: 2px solid var(--ink, #3b2a37); border-radius: 999px; background: none; color: var(--ink, #3b2a37); font: inherit; font-weight: 500; cursor: pointer; }
@@ -38,9 +38,9 @@ body.no-scroll { overflow: hidden; }
     
     <header class="site-header">
         <div class="wrap header-row">
-            <a href="index.html" class="logo">meridian</a>
+            <a href="../index.html" class="logo">meridian</a>
             <nav class="nav" id="nav" aria-label="Main">
-                <a href="index.html">Home</a>
+                <a href="../index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="product.html">Product</a>
                 <a href="gallery.html" aria-current="page">Gallery</a>
@@ -66,21 +66,21 @@ body.no-scroll { overflow: hidden; }
 </div>
 <p class="sr-count" id="count" role="status" aria-live="polite"></p>
 <div class="shots">
-<button type="button" class="shot" data-group="lifestyle" data-title="Sky travel cup" aria-label="View Sky travel cup larger"><img src="image/lifestyle/sky.webp" alt="Blue Meridian travel cup on a marble table next to baby’s breath flowers" width="736" height="981" loading="lazy" decoding="async"><span class="shot-label">Sky travel cup</span></button>
-<button type="button" class="shot" data-group="lifestyle" data-title="Lavender bottle" aria-label="View Lavender bottle larger"><img src="image/lifestyle/lavender.webp" alt="Lavender Meridian bottle on a desk with notes and books" width="736" height="1104" loading="lazy" decoding="async"><span class="shot-label">Lavender bottle</span></button>
-<button type="button" class="shot" data-group="lifestyle" data-title="Blush bottle" aria-label="View Blush bottle larger"><img src="image/lifestyle/blush.webp" alt="Pink Meridian bottle on an outdoor table beside a laptop" width="720" height="1280" loading="lazy" decoding="async"><span class="shot-label">Blush bottle</span></button>
-<button type="button" class="shot" data-group="prints" data-title="Leopard" aria-label="View Leopard larger"><img src="image/prints/leopard.webp" alt="Meridian Classic Straw tumbler in a leopard print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Leopard</span></button>
-<button type="button" class="shot" data-group="prints" data-title="Checkerboard" aria-label="View Checkerboard larger"><img src="image/prints/checkerboard.webp" alt="Meridian Classic Straw tumbler in a brown and cream checkerboard print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Checkerboard</span></button>
-<button type="button" class="shot" data-group="prints" data-title="Clouds" aria-label="View Clouds larger"><img src="image/prints/clouds.webp" alt="Meridian Classic Straw tumbler in a pale blue cloud print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Clouds</span></button>
-<button type="button" class="shot" data-group="prints" data-title="Moon &amp; Stars" aria-label="View Moon &amp; Stars larger"><img src="image/prints/moon.webp" alt="Meridian Classic Straw tumbler in a lavender moon and star print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Moon &amp; Stars</span></button>
-<button type="button" class="shot" data-group="prints" data-title="Mossy Leaf" aria-label="View Mossy Leaf larger"><img src="image/prints/leaf.webp" alt="Meridian Classic Straw tumbler in a mint green leaf print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Mossy Leaf</span></button>
-<button type="button" class="shot" data-group="prints" data-title="Pink Bloom" aria-label="View Pink Bloom larger"><img src="image/prints/flower.webp" alt="Meridian Classic Straw tumbler in a pink flower print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Pink Bloom</span></button>
-<button type="button" class="shot" data-group="prints" data-title="Pink Polka" aria-label="View Pink Polka larger"><img src="image/prints/polka.webp" alt="Meridian Classic Straw tumbler in a peach polka dot print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Pink Polka</span></button>
-<button type="button" class="shot" data-group="prints" data-title="Waves" aria-label="View Waves larger"><img src="image/prints/waves.webp" alt="Meridian Classic Straw tumbler in a cream wavy line print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Waves</span></button>
-<button type="button" class="shot" data-group="solid" data-title="Oat" aria-label="View Oat larger"><img src="image/solid/oat.webp" alt="Meridian Classic Straw tumbler in cream" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Oat</span></button>
-<button type="button" class="shot" data-group="solid" data-title="Olive" aria-label="View Olive larger"><img src="image/solid/olive.webp" alt="Meridian Classic Straw tumbler in olive green" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Olive</span></button>
-<button type="button" class="shot" data-group="solid" data-title="Terracotta" aria-label="View Terracotta larger"><img src="image/solid/terracotta.webp" alt="Meridian Classic Straw tumbler in terracotta orange" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Terracotta</span></button>
-<button type="button" class="shot" data-group="solid" data-title="Mocha" aria-label="View Mocha larger"><img src="image/solid/mocha.webp" alt="Meridian Classic Straw tumbler in chocolate brown" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Mocha</span></button>
+<button type="button" class="shot" data-group="lifestyle" data-title="Sky travel cup" aria-label="View Sky travel cup larger"><img src="../image/lifestyle/sky.webp" alt="Blue Meridian travel cup on a marble table next to baby’s breath flowers" width="736" height="981" loading="lazy" decoding="async"><span class="shot-label">Sky travel cup</span></button>
+<button type="button" class="shot" data-group="lifestyle" data-title="Lavender bottle" aria-label="View Lavender bottle larger"><img src="../image/lifestyle/lavender.webp" alt="Lavender Meridian bottle on a desk with notes and books" width="736" height="1104" loading="lazy" decoding="async"><span class="shot-label">Lavender bottle</span></button>
+<button type="button" class="shot" data-group="lifestyle" data-title="Blush bottle" aria-label="View Blush bottle larger"><img src="../image/lifestyle/blush.webp" alt="Pink Meridian bottle on an outdoor table beside a laptop" width="720" height="1280" loading="lazy" decoding="async"><span class="shot-label">Blush bottle</span></button>
+<button type="button" class="shot" data-group="prints" data-title="Leopard" aria-label="View Leopard larger"><img src="../image/prints/leopard.webp" alt="Meridian Classic Straw tumbler in a leopard print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Leopard</span></button>
+<button type="button" class="shot" data-group="prints" data-title="Checkerboard" aria-label="View Checkerboard larger"><img src="../image/prints/checkerboard.webp" alt="Meridian Classic Straw tumbler in a brown and cream checkerboard print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Checkerboard</span></button>
+<button type="button" class="shot" data-group="prints" data-title="Clouds" aria-label="View Clouds larger"><img src="../image/prints/clouds.webp" alt="Meridian Classic Straw tumbler in a pale blue cloud print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Clouds</span></button>
+<button type="button" class="shot" data-group="prints" data-title="Moon &amp; Stars" aria-label="View Moon &amp; Stars larger"><img src="../image/prints/moon.webp" alt="Meridian Classic Straw tumbler in a lavender moon and star print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Moon &amp; Stars</span></button>
+<button type="button" class="shot" data-group="prints" data-title="Mossy Leaf" aria-label="View Mossy Leaf larger"><img src="../image/prints/leaf.webp" alt="Meridian Classic Straw tumbler in a mint green leaf print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Mossy Leaf</span></button>
+<button type="button" class="shot" data-group="prints" data-title="Pink Bloom" aria-label="View Pink Bloom larger"><img src="../image/prints/flower.webp" alt="Meridian Classic Straw tumbler in a pink flower print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Pink Bloom</span></button>
+<button type="button" class="shot" data-group="prints" data-title="Pink Polka" aria-label="View Pink Polka larger"><img src="../image/prints/polka.webp" alt="Meridian Classic Straw tumbler in a peach polka dot print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Pink Polka</span></button>
+<button type="button" class="shot" data-group="prints" data-title="Waves" aria-label="View Waves larger"><img src="../image/prints/waves.webp" alt="Meridian Classic Straw tumbler in a cream wavy line print" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Waves</span></button>
+<button type="button" class="shot" data-group="solid" data-title="Oat" aria-label="View Oat larger"><img src="../image/solid/oat.webp" alt="Meridian Classic Straw tumbler in cream" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Oat</span></button>
+<button type="button" class="shot" data-group="solid" data-title="Olive" aria-label="View Olive larger"><img src="../image/solid/olive.webp" alt="Meridian Classic Straw tumbler in olive green" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Olive</span></button>
+<button type="button" class="shot" data-group="solid" data-title="Terracotta" aria-label="View Terracotta larger"><img src="../image/solid/terracotta.webp" alt="Meridian Classic Straw tumbler in terracotta orange" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Terracotta</span></button>
+<button type="button" class="shot" data-group="solid" data-title="Mocha" aria-label="View Mocha larger"><img src="../image/solid/mocha.webp" alt="Meridian Classic Straw tumbler in chocolate brown" width="800" height="1200" loading="lazy" decoding="async"><span class="shot-label">Mocha</span></button>
 </div>
 </div></section>
 
@@ -100,11 +100,11 @@ body.no-scroll { overflow: hidden; }
         <div class="wrap">
             <div class="footer-grid">
                 <div>
-                    <a href="index.html" class="logo">meridian</a>
+                    <a href="../index.html" class="logo">meridian</a>
                     <p>Insulated drinkware made for every day.</p>
                 </div>
                 <div class="footer-links">
-                    <a href="index.html">Home</a>
+                    <a href="../index.html">Home</a>
                     <a href="about.html">About</a>
                     <a href="product.html">Product</a>
                     <a href="gallery.html">Gallery</a>
@@ -114,8 +114,8 @@ body.no-scroll { overflow: hidden; }
             <p class="copyright">&copy; <span id="year">2026</span> meridian. All rights reserved.</p>
         </div>
     </footer>
-<script src="script.js"></script>
-<script src="bag.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/bag.js"></script>
 <script>
 (() => {
   const tabs = [...document.querySelectorAll('.filter')];

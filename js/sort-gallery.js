@@ -34,7 +34,7 @@ const gallery = {
       const figure = document.createElement("figure");
       figure.dataset.category = category;
       figure.innerHTML = `
-        <img src="image/${category.toLowerCase()}/${name}.webp" alt="${name} tumbler" loading="lazy">
+        <img src="../image/${category.toLowerCase()}/${name}.webp" alt="${name} tumbler" loading="lazy">
         <figcaption>${name}</figcaption>`;
       grid.appendChild(figure);
     });

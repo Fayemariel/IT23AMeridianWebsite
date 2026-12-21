@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product | meridian</title>
+    <meta name="description" content="Shop meridian tumblers and bottles in five designs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/extra.css">
+
+    <style>
+/* limited edition */
+.limited-intro { margin: .2rem 0 1.4rem; }
+.limited-intro a { text-decoration: underline; text-underline-offset: 3px; }
+.tiles.prints { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 600px) { .tiles.prints { grid-template-columns: 1fr 1fr; } }
+.tile { position: relative; }
+.badge-limited { position: absolute; top: 1.2rem; left: 1.2rem; z-index: 1; padding: .2rem .65rem; border-radius: 999px; background: var(--rose-deep, #b5476b); color: #fff; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    </style>
+</head>
+
+<body>
+    
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a href="../index.html" class="logo">meridian</a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="product.html" aria-current="page">Product</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-tools">
+                <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag, 0 items">Bag (<span
+                        id="bagCount">0</span>)</button>
+                <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"
+                    aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+<section class="section"><div class="wrap product-grid">
+<div class="stage"><div class="photo-frame"><img src="../image/tumbler.png" alt="Meridian Classic Straw tumbler in oat" width="636" height="1497"></div></div>
+<article><h1>Classic Straw</h1>
+<p class="price">$19.99</p>
+<p>20 oz of double-wall stainless steel with a comfortable handle, straw lid and soft matte finish. Turn it, zoom in and pick your color.</p>
+<div class="buy-row"><div class="qty"><button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button><output id="qtyVal">1</output><button type="button" id="qtyPlus" aria-label="Increase quantity">+</button></div>
+<button type="button" class="btn" id="addBtn">Add to bag</button></div>
+<p class="toast" id="toast" role="status"></p>
+<div class="accordion"><details><summary>Keeps drinks cold or hot</summary><p>Cold for 24 hours and hot for 8 hours.</p></details>
+<details><summary>Shipping and returns</summary><p>Free shipping. Return within 30 days if it isn’t right.</p></details></div></article></div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+<h2>limited edition</h2>
+<p class="limited-intro">Eight printed designs on our Classic Straw. <a href="gallery.html#prints">See them in the gallery</a></p>
+<div class="tiles prints">
+<article class="tile" id="print-leopard"><span class="badge-limited">Limited</span><img src="../image/prints/leopard.webp" alt="Meridian Classic Straw tumbler in a leopard print" width="800" height="1200" loading="lazy"><h3>Leopard</h3><p>Classic Straw, limited print</p><p class="price">$24.99</p><button type="button" class="btn padd" data-name="Leopard (Limited)">Add to bag</button></article>
+<article class="tile" id="print-checkerboard"><span class="badge-limited">Limited</span><img src="../image/prints/checkerboard.webp" alt="Meridian Classic Straw tumbler in a brown and cream checkerboard print" width="800" height="1200" loading="lazy"><h3>Checkerboard</h3><p>Classic Straw, limited print</p><p class="price">$23.99</p><button type="button" class="btn padd" data-name="Checkerboard (Limited)">Add to bag</button></article>
+<article class="tile" id="print-clouds"><span class="badge-limited">Limited</span><img src="../image/prints/clouds.webp" alt="Meridian Classic Straw tumbler in a pale blue cloud print" width="800" height="1200" loading="lazy"><h3>Clouds</h3><p>Classic Straw, limited print</p><p class="price">$21.99</p><button type="button" class="btn padd" data-name="Clouds (Limited)">Add to bag</button></article>
+<article class="tile" id="print-moon"><span class="badge-limited">Limited</span><img src="../image/prints/moon.webp" alt="Meridian Classic Straw tumbler in a lavender moon and star print" width="800" height="1200" loading="lazy"><h3>Moon &amp; Stars</h3><p>Classic Straw, limited print</p><p class="price">$22.99</p><button type="button" class="btn padd" data-name="Moon &amp; Stars (Limited)">Add to bag</button></article>
+<article class="tile" id="print-leaf"><span class="badge-limited">Limited</span><img src="../image/prints/leaf.webp" alt="Meridian Classic Straw tumbler in a mint green leaf print" width="800" height="1200" loading="lazy"><h3>Mossy Leaf</h3><p>Classic Straw, limited print</p><p class="price">$20.99</p><button type="button" class="btn padd" data-name="Mossy Leaf (Limited)">Add to bag</button></article>
+<article class="tile" id="print-flower"><span class="badge-limited">Limited</span><img src="../image/prints/flower.webp" alt="Meridian Classic Straw tumbler in a pink flower print" width="800" height="1200" loading="lazy"><h3>Pink Bloom</h3><p>Classic Straw, limited print</p><p class="price">$21.49</p><button type="button" class="btn padd" data-name="Pink Bloom (Limited)">Add to bag</button></article>
+<article class="tile" id="print-polka"><span class="badge-limited">Limited</span><img src="../image/prints/polka.webp" alt="Meridian Classic Straw tumbler in a peach polka dot print" width="800" height="1200" loading="lazy"><h3>Pink Polka</h3><p>Classic Straw, limited print</p><p class="price">$20.49</p><button type="button" class="btn padd" data-name="Pink Polka (Limited)">Add to bag</button></article>
+<article class="tile" id="print-waves"><span class="badge-limited">Limited</span><img src="../image/prints/waves.webp" alt="Meridian Classic Straw tumbler in a cream wavy line print" width="800" height="1200" loading="lazy"><h3>Waves</h3><p>Classic Straw, limited print</p><p class="price">$19.99</p><button type="button" class="btn padd" data-name="Waves (Limited)">Add to bag</button></article>
+</div>
+</div></section>
+</main>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a href="../index.html" class="logo">meridian</a>
+                    <p>Insulated drinkware made for every day.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="../index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="product.html">Product</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <p class="copyright">&copy; <span id="year">2026</span> meridian. All rights reserved.</p>
+        </div>
+    </footer>
+<script src="../js/script.js"></script>
+<script src="../js/bag.js"></script>
+<script src="../js/product-extras.js"></script>
+<script src="../js/tumbler-3d.js" defer></script>
+</body>
+</html>

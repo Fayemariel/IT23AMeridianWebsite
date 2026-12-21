@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const popupSrc = (photo) => {
     const title = normalize(photo.closest("article")?.querySelector("h3")?.textContent);
     const word = Object.keys(cutouts).find((w) => title.includes(w));
-    return word ? `image/popup/${cutouts[word]}.png` : photo.currentSrc || photo.src;
+    return word ? `../image/popup/${cutouts[word]}.png` : photo.currentSrc || photo.src;
   };
 
   // ---------- Printed designs on the 3D tumbler ----------
